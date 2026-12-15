@@ -107,3 +107,14 @@ s0   plan-south-harvard     PASS answer 1 steps   4.1s
 s0   plan-backbay-airport   PASS answer 1 steps   5.9s
 s0   plan-kendall-backbay   PASS answer 1 steps   6.3s
 s0   plan-north-copley      PASS answer 1 steps   4.7s
+s0   plan-park-fenway       PASS answer 1 steps   4.4s
+s0   plan-ruggles-central   PASS answer 1 steps   4.2s
+s0   plan-dtx-davis         PASS answer 1 steps   3.8s
+s0   plan-harvard-ne        PASS answer 1 steps   5.2s
+s0   plan-govt-southst      PASS answer 1 steps   6.9s
+[12/15/26 01:58:32] INFO     Tool 'next_departures' failed: 'Error server.py:453
+                             executing tool next_departures: MBTA               
+                             could not be reached (NotRecorded).'               
+s1   dep-park               PASS answer 2 steps  23.1s
+s1   dep-harvard            PASS answer 1 steps   3.9s
+s1   dep-ne-e               PASS answer 1 steps   4.2s

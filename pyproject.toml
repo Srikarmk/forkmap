@@ -1,7 +1,7 @@
 [project]
 name = "forkmap"
 version = "0.1.0"
-description = "Add your description here"
+description = "Run an agent many times and see where its runs split, which splits decide the outcome, and why a change helped"
 readme = "README.md"
 authors = [
     { name = "Srikarmk", email = "srikarmks@gmail.com" }
