@@ -9,6 +9,10 @@ The smoke runs were deleted; none of them count toward a result.
 - World: transit-agent's recorded Boston (`world/`), 38 tasks, answers graded by its deterministic checks.
 - Sampling: each run gets Ollama seed i (0..29) and the model's shipped sampling settings. qwen3:8b ships
   temperature 0.6, top_p 0.95, top_k 20; llama3.1:8b ships no settings, so Ollama's defaults apply.
+- Reply cap (added before any full run): each model reply is capped at 1,024 tokens. The first full start
+  showed qwen3:8b at temperature 0 looping on one reply past 4,000 tokens, which would have run to the
+  16,384-token context. A run with a capped reply ends as "limit" and counts as a fail; the count of capped
+  runs is reported. The 5 runs from that start were deleted.
 - Variants: qwen3:8b loop (30 seeds), qwen3:8b grounded (30), llama3.1:8b loop (30), qwen3:8b loop at
   temperature 0 (3 seeds, to see whether greedy decoding is even repeatable).
 - Levels: maps and forks at "args" (tool and normalized arguments); the route/execution split at "tool"

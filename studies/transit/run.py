@@ -29,6 +29,7 @@ from forkmap.trace import Run, Step
 
 HERE = Path(__file__).resolve().parent
 GROUNDING = "(grounding retry)"
+MAX_TOKENS = 1024  # per model reply; a reply that hits it ends the run as "limit"
 
 
 def to_run(task, variant: str, seed: int, msgs: list, error: str | None, passed: bool | None,
@@ -40,8 +41,11 @@ def to_run(task, variant: str, seed: int, msgs: list, error: str | None, passed:
         elif m.type == "human" and m.additional_kwargs.get("grounding"):
             steps.append(Step(GROUNDING))
     ai = [m for m in msgs if m.type == "ai"]
+    capped = any(m.response_metadata.get("done_reason") == "length" for m in ai)
     if error:
         end = "error"
+    elif capped:
+        end = "limit"
     elif ai and not ai[-1].tool_calls and str(ai[-1].content).strip():
         end = "answer"
     else:
@@ -82,7 +86,7 @@ async def main_async(a):
 
     def chat_model(name):
         kw = {} if a.temperature is None else {"temperature": a.temperature}
-        return ChatOllama(model=name, seed=seed_box["seed"], num_ctx=16384, reasoning=False, **kw)
+        return ChatOllama(model=name, seed=seed_box["seed"], num_ctx=16384, num_predict=MAX_TOKENS, reasoning=False, **kw)
 
     agents.chat_model = chat_model
     async with MCPAdapter(srv.mcp) as adapter:
@@ -105,7 +109,9 @@ async def main_async(a):
                 ai = [m for m in msgs if m.type == "ai"]
                 answer = str(ai[-1].content) if ai and not ai[-1].tool_calls else ""
                 passed = check(t.kind, truth[t.id], answer) if not error else False
-                meta = {"model": a.model, "agent": a.agent, "seed": seed, "answer": answer,
+                meta = {"capped": any(m.type == "ai" and m.response_metadata.get("done_reason") == "length"
+                                      for m in msgs),
+                        "model": a.model, "agent": a.agent, "seed": seed, "answer": answer,
                         "ungrounded": ungrounded(answer, tool_texts(msgs), t.question) if answer else [],
                         "tool_errors": sum(1 for m in msgs if m.type == "tool"
                                            and getattr(m, "status", "") == "error"),

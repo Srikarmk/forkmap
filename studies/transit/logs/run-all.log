@@ -1,0 +1,8 @@
+/Users/srikarmk/Programming/forkmap/studies/transit/run.py:59: LangChainBetaWarning: `langchain.mcp` is in beta. It is actively being worked on, so the API may change.
+  from langchain.mcp import MCPAdapter
+[12/15/26 01:52:53] INFO     Tool 'next_departures' failed: 'Error server.py:453
+                             executing tool next_departures: MBTA               
+                             could not be reached (NotRecorded).'               
+s0   dep-park               PASS answer 2 steps   3.2s
+s0   dep-harvard            PASS answer 1 steps   2.6s
+s0   dep-ne-e               PASS answer 1 steps   2.8s
