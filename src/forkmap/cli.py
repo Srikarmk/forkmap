@@ -4,6 +4,7 @@
     forkmap compare a.jsonl b.jsonl [--level tool]
     forkmap aa runs.jsonl [--splits 20]
     forkmap report runs.jsonl [more.jsonl ...] [--compare A B] -o report.html
+    forkmap proxy --upstream https://api.anthropic.com --out runs.jsonl --variant v2
 """
 
 from __future__ import annotations
@@ -93,6 +94,12 @@ def cmd_report(a) -> int:
     return 0
 
 
+def cmd_proxy(a) -> int:
+    from .proxy import serve
+    serve(a.upstream, a.out, a.variant, a.host, a.port, a.idle)
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="forkmap", description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -130,6 +137,15 @@ def main(argv=None) -> int:
     p.add_argument("--title", default="forkmap")
     common(p)
     p.set_defaults(fn=cmd_report)
+
+    p = sub.add_parser("proxy", help="record any agent's tool calls by proxying its model API")
+    p.add_argument("--upstream", required=True, help="e.g. https://api.anthropic.com or http://127.0.0.1:11434")
+    p.add_argument("--out", required=True)
+    p.add_argument("--variant", required=True)
+    p.add_argument("--host", default="127.0.0.1")
+    p.add_argument("--port", type=int, default=8765)
+    p.add_argument("--idle", type=float, default=20.0, help="seconds after an answer before a run is closed")
+    p.set_defaults(fn=cmd_proxy)
 
     a = ap.parse_args(argv)
     return a.fn(a)

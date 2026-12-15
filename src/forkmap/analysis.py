@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from . import stats
-from .canon import is_end
+from .canon import END, is_end
 from .trace import Run
 from .tree import Fork, Tree, adjust, build, forks
 
@@ -51,7 +51,7 @@ def variant_maps(runs: list[Run], level: str = "args", min_branch: int = 3, n_pe
 
 def short(tok: str, width: int = 60) -> str:
     if is_end(tok):
-        return tok
+        return "end: " + tok[len(END):]
     return tok if len(tok) <= width else tok[: width - 1] + "…"
 
 

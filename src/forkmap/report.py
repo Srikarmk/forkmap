@@ -63,7 +63,7 @@ def icicle(m: TaskMap, alpha: float, width: int = 1040, height: int = 260) -> st
                 fg = "#fff" if rate == rate and (rate > 0.75 or rate < 0.2) else INK
                 rects.append(f'<text x="{x + 7:.1f}" y="{y + min(h / 2, 14) + 4:.1f}" fill="{fg}" '
                              f'font-size="11.5"{" font-weight=\"600\"" if is_end(tok) else ""}>{esc(label)}</text>')
-                if h >= 32:
+                if h >= 38:
                     rects.append(f'<text x="{x + 7:.1f}" y="{y + min(h / 2, 14) + 18:.1f}" fill="{fg}" '
                                  f'font-size="10.5" opacity="0.85">{ch.n} runs · {pct(rate)} pass</text>')
             place(ch, prefix + (tok,), y)

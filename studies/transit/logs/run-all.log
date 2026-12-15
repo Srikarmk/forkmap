@@ -1,8 +1,109 @@
-/Users/srikarmk/Programming/forkmap/studies/transit/run.py:59: LangChainBetaWarning: `langchain.mcp` is in beta. It is actively being worked on, so the API may change.
+/Users/srikarmk/Programming/forkmap/studies/transit/run.py:63: LangChainBetaWarning: `langchain.mcp` is in beta. It is actively being worked on, so the API may change.
   from langchain.mcp import MCPAdapter
-[12/15/26 01:52:53] INFO     Tool 'next_departures' failed: 'Error server.py:453
+[12/15/26 01:54:57] INFO     Tool 'next_departures' failed: 'Error server.py:453
                              executing tool next_departures: MBTA               
                              could not be reached (NotRecorded).'               
-s0   dep-park               PASS answer 2 steps   3.2s
-s0   dep-harvard            PASS answer 1 steps   2.6s
-s0   dep-ne-e               PASS answer 1 steps   2.8s
+s0   dep-park               PASS answer 2 steps   5.5s
+s0   dep-harvard            PASS answer 1 steps   3.3s
+s0   dep-ne-e               PASS answer 1 steps   2.0s
+s0   dep-back-bay           fail limit  0 steps  29.2s
+s0   dep-south              PASS answer 1 steps   4.3s
+s0   dep-north              PASS answer 1 steps   4.5s
+[12/15/26 01:55:46] INFO     Tool 'next_departures' failed: "Error server.py:453
+                             executing tool next_departures: No                 
+                             MBTA route called 'Red, Green-B,                   
+                             Orange'. Use an id like 'Red',                     
+                             'Green-E', '1' or 'CR-Worcester'."                 
+[12/15/26 01:55:47] INFO     Tool 'next_departures' failed: "Error server.py:453
+                             executing tool next_departures: No                 
+                             MBTA route called 'Red, Green-B,                   
+                             Orange-E'. Use an id like 'Red',                   
+                             'Green-E', '1' or 'CR-Worcester'."                 
+[12/15/26 01:55:48] INFO     Tool 'next_departures' failed: "Error server.py:453
+                             executing tool next_departures: No                 
+                             MBTA route called 'Red, Green-B,                   
+                             Orange'. Use an id like 'Red',                     
+                             'Green-E', '1' or 'CR-Worcester'."                 
+s0   dep-kendall            fail answer 3 steps   4.7s
+s0   dep-govt               PASS answer 1 steps   4.4s
+s0   dep-ruggles            PASS answer 1 steps   5.4s
+[12/15/26 01:56:01] INFO     Tool 'next_departures' failed: 'Error server.py:453
+                             executing tool next_departures: MBTA               
+                             could not be reached (NotRecorded).'               
+[12/15/26 01:56:02] INFO     Tool 'next_departures' failed: 'Error server.py:453
+                             executing tool next_departures: MBTA               
+                             could not be reached (NotRecorded).'               
+s0   dep-copley             fail answer 2 steps   3.6s
+s0   dep-dtx                PASS answer 1 steps   3.7s
+[12/15/26 01:56:09] INFO     Tool 'next_departures' failed: "Error server.py:453
+                             executing tool next_departures: No                 
+                             MBTA route called 'Red, Green,                     
+                             Orange, Blue, Mattapan'. Use an id                 
+                             like 'Red', 'Green-E', '1' or                      
+                             'CR-Worcester'."                                   
+[12/15/26 01:56:10] INFO     Tool 'next_departures' failed: "Error server.py:453
+                             executing tool next_departures: No                 
+                             MBTA route called 'Red, Orange,                    
+                             Green, Blue, Mattapan'. Use an id                  
+                             like 'Red', 'Green-E', '1' or                      
+                             'CR-Worcester'."                                   
+[12/15/26 01:56:11] INFO     Tool 'next_departures' failed: "Error server.py:453
+                             executing tool next_departures: No                 
+                             MBTA route called 'Red, Orange,                    
+                             Green-B, Blue, Mattapan'. Use an id                
+                             like 'Red', 'Green-E', '1' or                      
+                             'CR-Worcester'."                                   
+[12/15/26 01:56:12] INFO     Tool 'next_departures' failed: "Error server.py:453
+                             executing tool next_departures: No                 
+                             MBTA route called 'Red, Orange,                    
+                             Green, Blue, Mattapan'. Use an id                  
+                             like 'Red', 'Green-E', '1' or                      
+                             'CR-Worcester'."                                   
+[12/15/26 01:56:14] INFO     Tool 'next_departures' failed: "Error server.py:453
+                             executing tool next_departures: No                 
+                             MBTA route called 'Red, Orange,                    
+                             Green-E, Blue, Mattapan'. Use an id                
+                             like 'Red', 'Green-E', '1' or                      
+                             'CR-Worcester'."                                   
+[12/15/26 01:56:15] INFO     Tool 'next_departures' failed: "Error server.py:453
+                             executing tool next_departures: No                 
+                             MBTA route called 'Red, Orange,                    
+                             Green-E, Blue, Mattapan'. Use an id                
+                             like 'Red', 'Green-E', '1' or                      
+                             'CR-Worcester'."                                   
+[12/15/26 01:56:16] INFO     Tool 'next_departures' failed: "Error server.py:453
+                             executing tool next_departures: No                 
+                             MBTA route called 'Red, Orange,                    
+                             Green-E, Blue, Mattapan'. Use an id                
+                             like 'Red', 'Green-E', '1' or                      
+                             'CR-Worcester'."                                   
+s0   dep-central            fail answer 7 steps  10.1s
+s0   alert-red              PASS answer 1 steps   3.0s
+s0   alert-orange           PASS answer 1 steps   3.0s
+s0   alert-blue             PASS answer 1 steps   2.0s
+s0   alert-green-e          PASS answer 1 steps   6.6s
+s0   alert-green-b          PASS answer 1 steps   4.4s
+s0   alert-mattapan         PASS answer 1 steps   2.5s
+s0   bike-kendall           PASS answer 1 steps   2.1s
+[12/15/26 01:56:42] INFO     Tool 'bike_availability' rejected     server.py:450
+                             arguments: ['need']                                
+s0   dock-south             PASS answer 2 steps   5.0s
+s0   bike-ne                PASS answer 1 steps   4.2s
+[12/15/26 01:56:52] INFO     Tool 'bike_availability' rejected     server.py:450
+                             arguments: ['need']                                
+s0   dock-harvard           PASS answer 2 steps   5.1s
+[12/15/26 01:56:57] INFO     Tool 'bike_availability' rejected     server.py:450
+                             arguments: ['need']                                
+s0   ebike-back-bay         PASS answer 2 steps   5.1s
+[12/15/26 01:57:02] INFO     Tool 'bike_availability' rejected     server.py:450
+                             arguments: ['need']                                
+s0   dock-park              PASS answer 2 steps   7.7s
+s0   near-fenway            fail answer 1 steps   4.6s
+s0   near-common            PASS answer 1 steps   4.8s
+s0   near-mit               PASS answer 1 steps   5.2s
+s0   near-faneuil           PASS answer 1 steps   4.7s
+s0   plan-ne-kendall        PASS answer 1 steps   9.4s
+s0   plan-south-harvard     PASS answer 1 steps   4.1s
+s0   plan-backbay-airport   PASS answer 1 steps   5.9s
+s0   plan-kendall-backbay   PASS answer 1 steps   6.3s
+s0   plan-north-copley      PASS answer 1 steps   4.7s
