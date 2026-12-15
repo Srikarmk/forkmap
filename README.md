@@ -83,6 +83,14 @@ forkmap report runs.jsonl --compare v1 v2 -o report.html
 `args` (names and normalized argument values, the default for maps). It changes every result, so it is
 always printed.
 
+## A first study
+
+[studies/transit](studies/transit/RESULTS.md) ran a LangChain transit agent 3,534 times over 38 tasks with
+qwen3:8b and llama3.1:8b, against six predictions written before the runs. Two held, one held partly and three
+failed. The comparison is the useful one: llama scored 2.2 points below qwen with an interval that includes
+zero. Under that, llama gained 4.1 points by choosing better first calls and lost 6.3 by writing worse answers
+from the same tool output.
+
 ## Limits
 
 - A path is the sequence of tool calls. Text the model writes between calls is not part of it, so two runs

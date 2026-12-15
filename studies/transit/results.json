@@ -1,0 +1,246 @@
+{
+ "limit_passes_scored_as_fail": [
+  [
+   "qwen3:8b/grounded",
+   "dep-back-bay",
+   "seed-0"
+  ],
+  [
+   "qwen3:8b/grounded",
+   "dep-back-bay",
+   "seed-1"
+  ],
+  [
+   "qwen3:8b/grounded",
+   "dep-back-bay",
+   "seed-3"
+  ],
+  [
+   "qwen3:8b/grounded",
+   "dep-back-bay",
+   "seed-4"
+  ],
+  [
+   "qwen3:8b/grounded",
+   "dep-back-bay",
+   "seed-11"
+  ],
+  [
+   "qwen3:8b/grounded",
+   "dep-back-bay",
+   "seed-22"
+  ]
+ ],
+ "runs": {
+  "llama3.1:8b/loop": {
+   "n": 1140,
+   "pass": 0.8675438596491228,
+   "ends": {
+    "answer": 1140
+   }
+  },
+  "qwen3:8b/grounded": {
+   "n": 1140,
+   "pass": 0.8824561403508772,
+   "ends": {
+    "answer": 1080,
+    "limit": 20,
+    "error": 40
+   }
+  },
+  "qwen3:8b/loop": {
+   "n": 1140,
+   "pass": 0.8894736842105263,
+   "ends": {
+    "answer": 1119,
+    "limit": 21
+   }
+  },
+  "qwen3:8b/loop/t0": {
+   "n": 114,
+   "pass": 0.868421052631579,
+   "ends": {
+    "answer": 111,
+    "limit": 3
+   }
+  }
+ },
+ "h1": {
+  "args": {
+   "tasks": 38,
+   "multi": 7,
+   "held": false
+  },
+  "tool": {
+   "tasks": 38,
+   "multi": 6,
+   "held": false
+  }
+ },
+ "h2": {
+  "args": {
+   "forks_tested": {
+    "qwen3:8b/loop": 9,
+    "qwen3:8b/grounded": 22,
+    "llama3.1:8b/loop": 13
+   },
+   "decisive": 12,
+   "tasks": [
+    "dep-back-bay",
+    "dep-central",
+    "dep-copley",
+    "dep-kendall",
+    "dep-park",
+    "near-fenway",
+    "plan-backbay-airport",
+    "plan-ruggles-central"
+   ],
+   "held": true
+  },
+  "tool": {
+   "forks_tested": {
+    "qwen3:8b/loop": 10,
+    "qwen3:8b/grounded": 25,
+    "llama3.1:8b/loop": 7
+   },
+   "decisive": 5,
+   "tasks": [
+    "dep-central",
+    "dep-kendall",
+    "near-fenway",
+    "plan-ruggles-central"
+   ],
+   "held": true
+  }
+ },
+ "h3": {
+  "args": {
+   "shallow": 12,
+   "decisive": 12,
+   "held": true
+  },
+  "tool": {
+   "shallow": 5,
+   "decisive": 5,
+   "held": true
+  }
+ },
+ "h4": {
+  "differ": 1,
+  "tasks": 38,
+  "ties": [
+   "near-fenway"
+  ],
+  "rows": [
+   [
+    "dep-kendall",
+    false,
+    17,
+    30
+   ]
+  ],
+  "t0_unrepeatable": [],
+  "held": false
+ },
+ "h5": {
+  "tool": {
+   "delta": -0.0219298245614035,
+   "ci": [
+    -0.11140350877192982,
+    0.06493421052631569
+   ],
+   "p": 0.05997001499250375,
+   "route": 0.04087492437991531,
+   "route_ci": [
+    -0.0032904725582071043,
+    0.10551117496807147
+   ],
+   "execution": -0.06280474894131881,
+   "execution_ci": [
+    -0.1395064781205888,
+    -0.0069585717009916104
+   ],
+   "route_share": -1.8638965517241388,
+   "shifts": 16,
+   "shifts_sig": 8
+  },
+  "args": {
+   "delta": -0.02192982456140351,
+   "ci": [
+    -0.11140350877192982,
+    0.06493421052631568
+   ],
+   "p": 0.05997001499250375,
+   "route": 0.05365731763619575,
+   "route_ci": [
+    0.0025010878805200145,
+    0.1167004680819696
+   ],
+   "execution": -0.07558714219759927,
+   "execution_ci": [
+    -0.13805374857069497,
+    -0.027072261619958994
+   ],
+   "route_share": -2.446773684210526,
+   "shifts": 19,
+   "shifts_sig": 15
+  },
+  "held": false
+ },
+ "explore_grounded": {
+  "tool": {
+   "delta": -0.007017543859649124,
+   "ci": [
+    -0.03333333333333332,
+    0.014035087719298239
+   ],
+   "p": 0.46026986506746626,
+   "route": -0.0031804695562435517,
+   "execution": -0.003837074303405573
+  },
+  "args": {
+   "delta": -0.007017543859649124,
+   "ci": [
+    -0.033333333333333326,
+    0.014035087719298242
+   ],
+   "p": 0.46026986506746626,
+   "route": -0.005138923864685637,
+   "execution": -0.0018786199949634862
+  }
+ },
+ "h6": {
+  "qwen3:8b/loop": {
+   "p_fired": 0,
+   "shift_fired": 1,
+   "held": true
+  },
+  "qwen3:8b/grounded": {
+   "p_fired": 1,
+   "shift_fired": 0,
+   "held": true
+  },
+  "llama3.1:8b/loop": {
+   "p_fired": 0,
+   "shift_fired": 0,
+   "held": true
+  }
+ },
+ "explore_no_miss": {
+  "args": {
+   "decisive": 4,
+   "tasks": [
+    "dep-central",
+    "dep-kendall"
+   ]
+  },
+  "tool": {
+   "decisive": 4,
+   "tasks": [
+    "dep-central",
+    "dep-kendall",
+    "near-fenway"
+   ]
+  }
+ }
+}

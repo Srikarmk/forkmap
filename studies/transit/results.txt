@@ -1,0 +1,150 @@
+== Runs
+  llama3.1:8b/loop        1140 runs  pass 0.868  ends {'answer': 1140}
+  qwen3:8b/grounded       1140 runs  pass 0.882  ends {'answer': 1080, 'limit': 20, 'error': 40}
+  qwen3:8b/loop           1140 runs  pass 0.889  ends {'answer': 1119, 'limit': 21}
+  qwen3:8b/loop/t0         114 runs  pass 0.868  ends {'answer': 111, 'limit': 3}
+  capped runs that a retry rescued, scored as fails: 6 (qwen3:8b/grounded dep-back-bay)
+
+== 1. Paths multiply: qwen3:8b/loop tasks with 2+ distinct paths (need >= 1/3)
+  args  7/38 = 0.18   median paths 1
+  tool  6/38 = 0.16   median paths 1
+
+== 2/3. Decisive forks at args (Holm p < 0.05), three sampled variants
+  forks tested per variant: {'qwen3:8b/loop': 9, 'qwen3:8b/grounded': 22, 'llama3.1:8b/loop': 13}
+  decisive forks: 12 on 8 tasks: ['dep-back-bay', 'dep-central', 'dep-copley', 'dep-kendall', 'dep-park', 'near-fenway', 'plan-backbay-airport', 'plan-ruggles-central']
+  depth: {0: 11, 1: 1}  at depth 0/1: 12/12
+  [qwen3:8b/loop] dep-central  p_adj=0.0018  depth 0  spread 1.00
+      at the first step
+      next_departures(route=red, green, orange, stop=central): 12 runs, 0/12 pass
+      next_departures(route=red, green, orange, blue, mattapan, s…: 11 runs, 2/11 pass
+      next_departures(route=red, stop=central): 5 runs, 5/5 pass
+      next_departures(route=red, green, orange, blue, stop=centra…: 2 runs, 0/2 pass
+  [qwen3:8b/loop] dep-copley  p_adj=0.0018  depth 0  spread 1.00
+      at the first step
+      next_departures(route=orange, stop=copley): 16 runs, 0/16 pass
+      next_departures(route=red, stop=copley): 8 runs, 8/8 pass
+      next_departures(route=red, green-b, orange, blue, mattapan,…: 3 runs, 0/3 pass
+      (other branches): 3 runs, 0/3 pass
+  [qwen3:8b/loop] dep-kendall  p_adj=0.0018  depth 0  spread 1.00
+      at the first step
+      next_departures(route=red, green-b, orange, stop=kendall/mi…: 11 runs, 2/11 pass
+      next_departures(route=red, stop=kendall/mit): 9 runs, 9/9 pass
+      next_departures(route=red, green-b, orange, blue, mattapan,…: 4 runs, 3/4 pass
+      next_departures(route=orange, stop=kendall/mit): 3 runs, 3/3 pass
+      (other branches): 3 runs, 0/3 pass
+  [qwen3:8b/grounded] dep-central  p_adj=0.0044  depth 0  spread 1.00
+      at the first step
+      end: error: 21 runs, 0/21 pass
+      next_departures(route=red, stop=central): 5 runs, 5/5 pass
+      (other branches): 4 runs, 0/4 pass
+  [qwen3:8b/grounded] dep-copley  p_adj=0.0044  depth 0  spread 1.00
+      at the first step
+      next_departures(route=orange, stop=copley): 16 runs, 0/16 pass
+      next_departures(route=red, stop=copley): 8 runs, 8/8 pass
+      end: error: 5 runs, 0/5 pass
+      next_departures(route=all, stop=copley): 1 runs, 0/1 pass
+  [qwen3:8b/grounded] dep-kendall  p_adj=0.0228  depth 0  spread 1.00
+      at the first step
+      next_departures(route=red, green-b, orange, stop=kendall/mi…: 9 runs, 4/9 pass
+      next_departures(route=red, stop=kendall/mit): 9 runs, 9/9 pass
+      end: error: 5 runs, 0/5 pass
+      next_departures(route=red, green-b, orange, blue, mattapan,…: 4 runs, 3/4 pass
+      next_departures(route=orange, stop=kendall/mit): 3 runs, 3/3 pass
+  [qwen3:8b/grounded] dep-park  p_adj=0.0200  depth 0  spread 0.86
+      at the first step
+      next_departures(route=orange, stop=park street): 21 runs, 18/21 pass
+      end: error: 3 runs, 0/3 pass
+      (other branches): 6 runs, 2/6 pass
+  [qwen3:8b/grounded] plan-ruggles-central  p_adj=0.0228  depth 1  spread 0.64
+      after plan_trip(destination=central square, o…
+      (grounding retry)(): 18 runs, 2/18 pass
+      end: answer: 12 runs, 9/12 pass
+  [llama3.1:8b/loop] dep-back-bay  p_adj=0.0026  depth 0  spread 0.83
+      at the first step
+      next_departures(route=, stop=back bay): 18 runs, 18/18 pass
+      next_departures(route=none, stop=back bay): 6 runs, 4/6 pass
+      (other branches): 6 runs, 1/6 pass
+  [llama3.1:8b/loop] dep-copley  p_adj=0.0026  depth 0  spread 1.00
+      at the first step
+      next_departures(route=red, stop=copley): 21 runs, 0/21 pass
+      next_departures(route=green, stop=copley): 6 runs, 6/6 pass
+      (other branches): 3 runs, 2/3 pass
+  [llama3.1:8b/loop] near-fenway  p_adj=0.0026  depth 0  spread 1.00
+      at the first step
+      find_nearby(place=fenway park, radius_m=1000): 21 runs, 21/21 pass
+      find_nearby(place=fenway park, radius_m=500): 6 runs, 6/6 pass
+      find_nearby(place=fenway park, radius_m=1500): 3 runs, 0/3 pass
+  [llama3.1:8b/loop] plan-backbay-airport  p_adj=0.0026  depth 0  spread 0.92
+      at the first step
+      plan_trip(destination=airport, origin=back bay): 25 runs, 23/25 pass
+      plan_trip(destination=logan airport, origin=back bay): 4 runs, 0/4 pass
+      plan_trip(destination=bos airport, origin=back bay): 1 runs, 0/1 pass
+
+== 2/3. Decisive forks at tool (Holm p < 0.05), three sampled variants
+  forks tested per variant: {'qwen3:8b/loop': 10, 'qwen3:8b/grounded': 25, 'llama3.1:8b/loop': 7}
+  decisive forks: 5 on 4 tasks: ['dep-central', 'dep-kendall', 'near-fenway', 'plan-ruggles-central']
+  depth: {0: 1, 1: 4}  at depth 0/1: 5/5
+  [qwen3:8b/loop] dep-central  p_adj=0.0015  depth 1  spread 0.92
+      after next_departures
+      next_departures: 25 runs, 2/25 pass
+      end: answer: 5 runs, 5/5 pass
+  [qwen3:8b/loop] dep-kendall  p_adj=0.0295  depth 1  spread 0.62
+      after next_departures
+      next_departures: 21 runs, 8/21 pass
+      end: answer: 9 runs, 9/9 pass
+  [qwen3:8b/grounded] dep-central  p_adj=0.0212  depth 0  spread 0.56
+      at the first step
+      end: error: 21 runs, 0/21 pass
+      next_departures: 9 runs, 5/9 pass
+  [qwen3:8b/grounded] near-fenway  p_adj=0.0121  depth 1  spread 0.69
+      after find_nearby
+      end: answer: 18 runs, 4/18 pass
+      (grounding retry): 12 runs, 11/12 pass
+  [qwen3:8b/grounded] plan-ruggles-central  p_adj=0.0281  depth 1  spread 0.64
+      after plan_trip
+      (grounding retry): 18 runs, 2/18 pass
+      end: answer: 12 runs, 9/12 pass
+
+== 4. Temperature 0 (seed 0) vs 30-run majority, qwen3:8b/loop (need >= 10% differ)
+  differ: 1/38 = 0.026   ties excluded: ['near-fenway']
+    dep-kendall            t0 fail   sampled 17/30 pass
+  temperature-0 seeds 0-2 not identical (paths or verdicts): 0/38 tasks
+
+== 5. qwen3:8b/loop vs llama3.1:8b/loop (need CI excluding 0 and route > half of delta at tool)
+  tool  delta -0.022 [-0.111, +0.065] p=0.0600   route +0.041 [-0.003, +0.106]   execution -0.063 [-0.140, -0.007]   route share -1.86
+        route shifts tested 16, Holm-significant 8
+  args  delta -0.022 [-0.111, +0.065] p=0.0600   route +0.054 [+0.003, +0.117]   execution -0.076 [-0.138, -0.027]   route share -2.45
+        route shifts tested 19, Holm-significant 15
+  per task at tool (largest |delta| first):
+    dep-back-bay           0.03 -> 0.77  delta +0.73  route +0.65  exec +0.08  paths 5->4
+    plan-north-copley      1.00 -> 0.30  delta -0.70  route +0.00  exec -0.70  paths 1->1
+    dep-central            0.23 -> 0.90  delta +0.67  route +0.71  exec -0.04  paths 4->2
+    plan-govt-southst      1.00 -> 0.40  delta -0.60  route +0.00  exec -0.60  paths 1->1
+    dep-kendall            0.57 -> 1.00  delta +0.43  route +0.43  exec +0.00  paths 5->1
+    near-fenway            0.50 -> 0.90  delta +0.40  route +0.00  exec +0.40  paths 1->1
+    plan-park-fenway       1.00 -> 0.63  delta -0.37  route +0.00  exec -0.37  paths 1->1
+    plan-south-harvard     1.00 -> 0.67  delta -0.33  route +0.00  exec -0.33  paths 1->1
+    plan-ruggles-central   0.70 -> 0.37  delta -0.33  route +0.00  exec -0.33  paths 1->1
+    plan-dtx-davis         0.97 -> 0.70  delta -0.27  route +0.00  exec -0.27  paths 1->1
+
+== Exploratory: qwen3:8b/loop vs qwen3:8b/grounded
+  tool  delta -0.007 [-0.033, +0.014] p=0.4603   route -0.003   execution -0.004
+  args  delta -0.007 [-0.033, +0.014] p=0.4603   route -0.005   execution -0.002
+
+== 6. A/A: 20 random halvings per sampled variant (need <= 2/20 for each test)
+  qwen3:8b/loop          pass-rate test fired 0/20   Holm route shift fired 1/20
+  qwen3:8b/grounded      pass-rate test fired 1/20   Holm route shift fired 0/20
+  llama3.1:8b/loop       pass-rate test fired 0/20   Holm route shift fired 0/20
+
+== Exploratory: prediction 2 without runs that asked the world for something it never recorded
+  runs kept 3177 of 3420
+  args  decisive forks 4 on 2 tasks ['dep-central', 'dep-kendall']  depth {0: 4}
+  tool  decisive forks 4 on 3 tasks ['dep-central', 'dep-kendall', 'near-fenway']  depth {1: 3, 0: 1}
+
+== Verdicts
+  h1: args False  tool False
+  h2: args True  tool True
+  h3: args True  tool True
+  h4: False
+  h5: False
+  h6: True  [('qwen3:8b/loop', True), ('qwen3:8b/grounded', True), ('llama3.1:8b/loop', True)]
