@@ -58,7 +58,7 @@ still holds without them; at args it does not.
 
 ## 4. Temperature 0: failed, for a reason worth knowing
 
-Greedy decoding agreed with the 30-run majority on 36 of 37 tasks (near-fenway was a 15–15 tie and is left
+Greedy decoding agreed with the 30-run majority on 36 of 37 tasks (near-fenway passed exactly 15 of 30, a tie, and is left
 out). The one disagreement, dep-kendall, is a task the sampled agent passes 17 of 30 times. The three
 temperature-0 seeds took the same path and got the same verdict on all 38 tasks. On this harness a single
 greedy run is a fair summary of the majority, but it hides how often the agent fails: a task can pass at

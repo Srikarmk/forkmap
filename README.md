@@ -8,6 +8,14 @@ Most agent evals run each task once and report a pass rate. But an agent at any 
 distribution of paths: the same question can send it down three different tool sequences, and one of them
 might fail every time. A single run shows you one path and hides the others.
 
+![A path map for one task: 30 runs of a transit agent asked for the next train at Central. The runs that
+asked for the Red Line alone all passed; the runs that packed every line into one argument nearly all
+failed.](docs/fork-map.png)
+
+30 runs of qwen3:8b on one question, from [the transit study](studies/transit/RESULTS.md). The first step
+decides the outcome: asking for the Red Line alone passed 5 of 5, and packing every line into one argument
+passed 2 of 25. [The full report](https://srikarmk.github.io/forkmap/transit.html) has all 38 tasks.
+
 ## What it gives you
 
 **A path map per task.** Every run starts at the root and shares a node with the others for as long as they
@@ -28,13 +36,11 @@ often the tests fire on what is, by construction, no difference at all.
 
 ## Install
 
-Not on PyPI yet. From a clone:
-
 ```bash
-uv tool install .
+pip install forkmap        # or: uv tool install forkmap, or run once with uvx forkmap
 ```
 
-Pure Python, no dependencies.
+Python 3.11 or later. Pure Python, no dependencies.
 
 ## Record runs
 

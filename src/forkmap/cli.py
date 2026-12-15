@@ -101,7 +101,9 @@ def cmd_proxy(a) -> int:
 
 
 def main(argv=None) -> int:
+    from . import __version__
     ap = argparse.ArgumentParser(prog="forkmap", description=__doc__.splitlines()[0])
+    ap.add_argument("--version", action="version", version=f"forkmap {__version__}")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     def common(p, level="args"):

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import html
 import math
+import re
 from datetime import date
 from pathlib import Path
 
@@ -36,16 +37,33 @@ def pct(x: float) -> str:
     return "n/a" if x != x else f"{100 * x:.0f}%"
 
 
+_ARG = re.compile(r",\s(?=[A-Za-z_][\w-]*=)")
+
+
+def box_label(tok: str, siblings: list[str], parent: str | None) -> str:
+    """What a box says. Next to a box calling the same tool, the tool name tells you nothing, so show the
+    argument values that tell the branches apart; the full step is in the tooltip."""
+    if is_end(tok) or "(" not in tok or not tok.endswith(")"):
+        return tok
+    name, inner = tok[:-1].split("(", 1)
+    same = [t for t in siblings if t != tok and t.startswith(name + "(")]
+    if not same and not (parent or "").startswith(name + "("):
+        return tok
+    vals = [a.split("=", 1)[1] if "=" in a else a for a in _ARG.split(inner)] if inner else []
+    return " · ".join(v for v in vals if v) or name + "()"
+
+
 def icicle(m: TaskMap, alpha: float, width: int = 1040, height: int = 260) -> str:
     tree = m.tree
     total = tree.root.n
     depth = max((len(p) for p, _ in tree.paths()), default=1)
-    colw = min(230, (width - 2) / max(depth, 1))
+    colw = (width - 2) / max(depth, 1)
     decisive = {f.prefix for f in m.forks if f.p_adj < alpha}
     rects = []
 
     def place(node, prefix, y0):
         y = y0
+        sibs = list(node.children)
         for tok, ch in sorted(node.children.items(), key=lambda kv: (-kv[1].n, kv[0])):
             h = ch.n / total * height
             x = ch.depth * colw
@@ -59,7 +77,7 @@ def icicle(m: TaskMap, alpha: float, width: int = 1040, height: int = 260) -> st
                 + (f' stroke="{INK}" stroke-width="2"' if outline else "") + "/>")
             if h >= 15:
                 chars = int((colw - 12) / 6.6)
-                label = short(tok, max(chars, 4))
+                label = short(box_label(tok, sibs, prefix[-1] if prefix else None), max(chars, 4))
                 fg = "#fff" if rate == rate and (rate > 0.75 or rate < 0.2) else INK
                 rects.append(f'<text x="{x + 7:.1f}" y="{y + min(h / 2, 14) + 4:.1f}" fill="{fg}" '
                              f'font-size="11.5"{" font-weight=\"600\"" if is_end(tok) else ""}>{esc(label)}</text>')

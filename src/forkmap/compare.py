@@ -38,7 +38,7 @@ def _decompose(a: list[tuple[tuple, bool]], b: list[tuple[tuple, bool]]) -> tupl
         return {p: (cnt[p] / n, win[p] / cnt[p]) for p in cnt}
     sa, sb = shares(a), shares(b)
     route = execution = 0.0
-    for p in set(sa) | set(sb):
+    for p in sorted(set(sa) | set(sb)):
         if p in sa and p in sb:
             (wa, ra), (wb, rb) = sa[p], sb[p]
             route += (wb - wa) * (ra + rb) / 2

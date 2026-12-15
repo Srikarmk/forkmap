@@ -90,3 +90,13 @@ def test_aa_is_quiet():
         a, b = aa_split(runs, seed=s)
         fired += compare(a, b, n_boot=50, n_perm=200, seed=s).p < 0.05
     assert fired <= 6
+
+
+def test_box_label_shows_the_arguments_that_tell_branches_apart():
+    from forkmap.report import box_label
+    a = "next_departures(route=red, green, orange, stop=central)"
+    b = "next_departures(route=red, stop=central)"
+    assert box_label(a, [a, b], None) == "red, green, orange · central"
+    assert box_label(b, [b], a) == "red · central"           # same tool as the step before it
+    assert box_label("find_nearby(place=fenway)", ["plan_trip(to=x)"], None) == "find_nearby(place=fenway)"
+    assert box_label("■ answer", [], None) == "■ answer"
