@@ -61,7 +61,7 @@ def cmd_compare(a) -> int:
     print(f"\n  {len(moved)} of {len(c.shifts)} shared nodes split differently (Holm p < {a.alpha})")
     for s in moved[: a.top]:
         where = "first step" if not s.prefix else "after " + " → ".join(s.prefix)
-        keys = sorted(set(s.share_a) | set(s.share_b), key=lambda k: -(s.share_a.get(k, 0) + s.share_b.get(k, 0)))
+        keys = sorted(set(s.share_a) | set(s.share_b), key=lambda k: (-(s.share_a.get(k, 0) + s.share_b.get(k, 0)), k))
         print(f"\n  {s.task}, {where} (p = {s.p_adj:.2g})")
         for k in keys:
             print(f"      {k[:60]:60} {pct(s.share_a.get(k, 0))} → {pct(s.share_b.get(k, 0))}")

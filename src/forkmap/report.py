@@ -79,8 +79,9 @@ def icicle(m: TaskMap, alpha: float, width: int = 1040, height: int = 260) -> st
                 chars = int((colw - 12) / 6.6)
                 label = short(box_label(tok, sibs, prefix[-1] if prefix else None), max(chars, 4))
                 fg = "#fff" if rate == rate and (rate > 0.75 or rate < 0.2) else INK
+                weight = ' font-weight="600"' if is_end(tok) else ""
                 rects.append(f'<text x="{x + 7:.1f}" y="{y + min(h / 2, 14) + 4:.1f}" fill="{fg}" '
-                             f'font-size="11.5"{" font-weight=\"600\"" if is_end(tok) else ""}>{esc(label)}</text>')
+                             f'font-size="11.5"{weight}>{esc(label)}</text>')
                 if h >= 38:
                     rects.append(f'<text x="{x + 7:.1f}" y="{y + min(h / 2, 14) + 18:.1f}" fill="{fg}" '
                                  f'font-size="10.5" opacity="0.85">{ch.n} runs · {pct(rate)} pass</text>')
@@ -166,7 +167,7 @@ def write_report(runs: list[Run], out: str | Path, level: str = "args", min_bran
                         "shared nodes)</h3><table><tr><th>Task</th><th>Node</th><th>Branch</th>"
                         f"<th class=n>{esc(a)}</th><th class=n>{esc(b)}</th></tr>")
             for s in moved[:20]:
-                keys = sorted(set(s.share_a) | set(s.share_b), key=lambda k: -(s.share_a.get(k, 0) + s.share_b.get(k, 0)))
+                keys = sorted(set(s.share_a) | set(s.share_b), key=lambda k: (-(s.share_a.get(k, 0) + s.share_b.get(k, 0)), k))
                 where = "first step" if not s.prefix else "after " + " → ".join(short(t, 30) for t in s.prefix)
                 for i, k in enumerate(keys):
                     body.append(f"<tr><td>{esc(s.task) if i == 0 else ''}</td><td>{esc(where) if i == 0 else ''}"
