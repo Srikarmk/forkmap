@@ -66,6 +66,10 @@ def load(paths: str | Path | Iterable[str | Path]) -> list[Run]:
         paths = [paths]
     runs = []
     for p in paths:
+        if str(p).endswith(".eval"):  # an Inspect log: every epoch of a sample is one run
+            from .integrations.inspect import from_eval_log
+            runs += from_eval_log(p)
+            continue
         with open(p) as f:
             for i, line in enumerate(f, 1):
                 line = line.strip()

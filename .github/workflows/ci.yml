@@ -47,3 +47,17 @@ jobs:
           python -m forkmap --version
           forkmap map studies/transit/runs/qwen3-8b__loop.jsonl --task dep-central
           forkmap aa studies/transit/runs/qwen3-8b__loop.jsonl --splits 2
+
+  inspect:
+    name: Inspect logs / Python 3.12
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      # The importer's real-log test writes an Inspect log with its offline mock model
+      - name: Install
+        run: pip install . pytest inspect-ai
+      - name: Test
+        run: pytest -q tests/test_inspect.py

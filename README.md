@@ -44,7 +44,7 @@ Python 3.11 or later. Pure Python, no dependencies.
 
 ## Record runs
 
-Three ways, from least to most effort:
+Four ways, from least to most effort:
 
 1. **The proxy**, for an agent in any language or framework. Point its model base URL at forkmap:
 
@@ -63,7 +63,15 @@ Three ways, from least to most effort:
    run = from_messages(result["messages"], task="dep-park", variant="v2", passed=grade(result))
    ```
 
-3. **Write the file yourself.** One JSON object per line:
+3. **From Inspect.** Run any [Inspect](https://inspect.aisi.org.uk) task with `--epochs` and point forkmap at
+   the log; every epoch of a sample is one run. Needs `inspect_ai` installed.
+
+   ```bash
+   inspect eval my_task.py --model ollama/qwen3:8b --epochs 30
+   forkmap map logs/*.eval
+   ```
+
+4. **Write the file yourself.** One JSON object per line:
 
    ```json
    {"task": "dep-park", "variant": "loop", "run": "seed-3",
